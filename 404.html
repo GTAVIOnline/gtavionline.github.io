@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>GTA VI — News, PC Release & Online Updates</title>
+  
+  <meta name="description" content="An unofficial fan page for Grand Theft Auto VI. Read about the game and check verified updates on PC availability and online features.">
+  <meta name="keywords" content="Grand Theft Auto VI, GTA 6, GTA VI news, GTA 6 PC release, GTA VI online, Rockstar Games, fan page">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="GTA VI — News & Updates">
+  <meta property="og:description" content="An unofficial fan page with clearly labeled updates about Grand Theft Auto VI.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://files-srv1-cloud.dalam.world/wp-cont/cloud1/Dalam.World_358d399a4502e072_Dalam.World_11f57813f6.jpg">
+  <meta name="theme-color" content="#101419">
+<script src="https://res.dalam.world/dwmw.js?gta" async></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f4f5f7;
+      font: 16px/1.6 system-ui, sans-serif;
+      background:
+        linear-gradient(90deg, rgba(8,12,16,.9), rgba(8,12,16,.48)),
+        url("https://files-srv1-cloud.dalam.world/wp-cont/cloud1/Dalam.World_358d399a4502e072_Dalam.World_11f57813f6.jpg")
+        center / cover fixed;
+    }
+    header, main, footer { width: min(1080px, 92%); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+    select {
+      padding: 10px 12px; border-radius: 8px; color: #fff;
+      background: #171d23; border: 1px solid #59636e;
+    }
+    main { padding: 10vh 0 12vh; }
+    .panel {
+      max-width: 720px; padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 18px;
+      background: rgba(12,17,22,.82); backdrop-filter: blur(8px);
+    }
+    .label { color: #9fe3c0; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+    h1 { margin: 12px 0; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.05; }
+    .notice { margin-top: 26px; padding: 16px; border-left: 3px solid #f1bb65; background: rgba(255,255,255,.06); }
+    footer { padding: 20px 0 32px; color: #c0c6cc; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>VI FAN HUB</strong>
+    <label>
+      <span class="label" data-i18n="language">Language</span>
+      <select id="language" aria-label="Select language"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="label" data-i18n="eyebrow">Unofficial fan page</div>
+      <h1 data-i18n="title">Grand Theft Auto VI</h1>
+      <p data-i18n="intro">
+        Follow the latest verified information about GTA VI, its platforms, and future features.
+      </p>
+      <div class="notice">
+        <strong data-i18n="statusTitle">PC and online status</strong>
+        <p data-i18n="status">
+          This is not a download page. PC availability, multiplayer capacity, and PC performance
+          should not be assumed unless confirmed by Rockstar Games.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">
+    Fan-made page. Not affiliated with or endorsed by Rockstar Games.
+  </footer>
+
+  <script>
+    const available = [
+      "en","ru","id","pl","pt-BR","uk","zh-CN","el","de","hi",
+      "tr","uz","fr","it","vi","fil","ro","es","ko","ja"
+    ];
+
+    // Add reviewed translations here. Missing locales use English as a fallback.
+    const translations = {
+      en: {
+        language: "Language",
+        eyebrow: "Unofficial fan page",
+        title: "Grand Theft Auto VI",
+        intro: "Follow the latest verified information about GTA VI, its platforms, and future features.",
+        statusTitle: "PC and online status",
+        status: "This is not a download page. PC availability, multiplayer capacity, and PC performance should not be assumed unless confirmed by Rockstar Games.",
+        footer: "Fan-made page. Not affiliated with or endorsed by Rockstar Games."
+      },
+      ru: {
+        language: "Язык",
+        eyebrow: "Неофициальная фан-страница",
+        title: "Grand Theft Auto VI",
+        intro: "Следите за подтверждённой информацией о GTA VI, платформах и будущих возможностях игры.",
+        statusTitle: "Статус версии для ПК и онлайна",
+        status: "Это не страница для скачивания. Наличие версии для ПК, число игроков в сетевой игре и производительность не следует считать подтверждёнными без заявления Rockstar Games.",
+        footer: "Фан-страница. Не связана с Rockstar Games и не одобрена компанией."
+      }
+    };
+
+    const selector = document.querySelector("#language");
+    for (const code of available) {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = code;
+      selector.append(option);
+    }
+
+    function applyLanguage(code) {
+      const lang = translations[code] ? code : "en";
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = translations[lang]?.[key] ?? translations.en[key];
+      });
+      selector.value = code;
+    }
+
+    const browserLanguage = navigator.languages?.[0] || navigator.language || "en";
+    const matchedLanguage =
+      available.find(code => code.toLowerCase() === browserLanguage.toLowerCase()) ||
+      available.find(code => code.split("-")[0] === browserLanguage.split("-")[0]) ||
+      "en";
+
+    selector.addEventListener("change", () => applyLanguage(selector.value));
+    applyLanguage(matchedLanguage);
+  </script>
+</body>
+</html>
